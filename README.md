@@ -1,26 +1,50 @@
+<div align="center">
+
 # NativeIsland
 
-**v0.9.1-beta** · Android · LSPosed · [GPL-3.0-only](LICENSE)
+**Dynamic Island for Android**
 
-[Project website](https://smileystudiosde.github.io/NativeIsland/) · [Pre-releases](https://github.com/Smileystudiosde/NativeIsland/releases) · [Changelog](CHANGELOG.md) · [Recovery](RECOVERY.md)
+[![Beta](https://img.shields.io/badge/beta-v0.9.1-c6bcff?style=flat-square)](https://github.com/SmileyStudiosde/NativeIsland/releases/tag/v0.9.1-beta)
+![Android 14 to 17](https://img.shields.io/badge/Android-14–17-79edda?style=flat-square)
+![Root required](https://img.shields.io/badge/Root-required-ffbc99?style=flat-square)
+![LSPosed](https://img.shields.io/badge/LSPosed-required-c6bcff?style=flat-square)
 
-NativeIsland is a **Dynamic Island for Android**. Control Spotify and see timers, calls and other live events at a glance.
+Swipe home from Spotify and watch the player flow into the island.<br>
+Keep music, timers and calls within reach while you use other apps.
 
-> **Beta warning** — NativeIsland runs inside your launcher and, if enabled, System UI. A ROM update can change their internal interfaces. Check your recovery options before enabling the module. The master switch starts off. The signed test build uses the same local development certificate as the 0.8.2 beta for in-place upgrades.
+**[Download APK](https://github.com/SmileyStudiosde/NativeIsland/releases/download/v0.9.1-beta/NativeIsland-0.9.1-beta.apk)** &nbsp; · &nbsp; [Setup](#install-and-connect) &nbsp; · &nbsp; [Compatibility](#compatibility) &nbsp; · &nbsp; [Changelog](CHANGELOG.md) &nbsp; · &nbsp; [Recovery](#recovery)
 
-<img src="artwork/start.png" width="320" alt="NativeIsland settings with the master switch off and a live Bouncy preview">
+</div>
 
-## Language
+> [!IMPORTANT]
+> **Root and LSPosed are required** for the Dynamic Island. Installing the APK alone gives you the settings and preview. Use a rooted device with a compatible launcher and an LSPosed build that supports the legacy Xposed API.
 
-Choose **English** or **Deutsch** on first launch. Change it at any time under **About / Info**. The settings app remembers your choice on this device.
+<p align="center">
+  <img src="artwork/start.png" width="31%" alt="Home and live preview">
+  <img src="artwork/motion.png" width="31%" alt="Animation profiles and spring controls">
+  <img src="artwork/events.png" width="31%" alt="Individual live event switches">
+</p>
 
-## What you can do
+<p align="center"><sub>Home &nbsp; · &nbsp; Motion &nbsp; · &nbsp; Live events</sub></p>
 
-- Swipe home during Spotify playback. Tap the island for controls, swipe horizontally for the next or previous track, or hold to return to Spotify.
-- Try **Bouncy** on a fresh install or select **Liquid Stream (Referenz)** for the connected drop, elastic landing and reverse motion. Smooth, Extra Bouncy and Liquid Jelly are also available. Existing settings carry over.
-- Preview a style, change spring response and swipe influence, tune the cover glow, or adjust the camera alignment in quarter-dp steps. The initial height is 36 dp with a −3 dp vertical offset.
-- Turn on individual cards for timers, alarms, calls, recording, transfers, charging, low battery, Bluetooth audio, ringer mode, flashlight and supported public notifications. Available controls depend on the originating app, ROM and hardware.
-- Choose tactile feedback for opening and closing cards. Android's system haptic preferences still apply. Lock-screen indicators are optional and have no interactive controls.
+## Everyday controls
+
+| Gesture | Action |
+| --- | --- |
+| Swipe home from Spotify | Move the playing track into the island |
+| Tap the island | Expand playback controls or open an event card |
+| Swipe left or right | Skip to the next track or go back |
+| Press and hold the player | Return to Spotify |
+| Tap outside | Collapse the card |
+
+### Make it yours
+
+- **Motion** — Start with Bouncy or try Liquid Stream for a flowing transition. Adjust speed, spring response and how much your swipe affects the animation.
+- **Design** — Choose Liquid Glass or AMOLED, tune the cover glow and adjust the camera alignment in quarter-dp steps.
+- **Events** — Pick the cards you want, including timers, calls, charging, Bluetooth audio and flashlight controls. Available actions depend on your apps and device.
+- **Feedback** — Enable a short pulse when you open or close the island. Android’s haptic settings still apply.
+- **Language** — Choose English or Deutsch at first launch. Switch anytime under **About / Info**.
+
 
 ## Compatibility
 
@@ -38,6 +62,9 @@ The Pixel 7 Pro owner confirmed that NativeIsland works with **Pixel Motion Suit
 The APK requires Android 14 or newer. The module currently limits activation to Android 14–17 and the primary user. Only Spotify playback can trigger a real home morph. A centered status-bar estimate is used when Android supplies no top cutout. The app cannot infer a hidden camera's physical position precisely. Use **Design** to calibrate it.
 
 ## Install and connect
+
+> [!WARNING]
+> This beta runs inside your launcher and optionally System UI. ROM updates can break compatibility. Read the [recovery guide](RECOVERY.md) before enabling the module. The APK uses the same development signing certificate as the previous beta.
 
 1. Make sure your LSPosed manager is accessible and supports the legacy Xposed entry point. Check that you can disable the module and that your recovery computer is already authorized for ADB. Turn off any competing built-in island.
 2. Turn off NativeIsland before updating. Install `NativeIsland-0.9.1-beta.apk` over the matching signed beta. The module package is `de.nativeisland.diag`. The separate Lab app is unnecessary.
@@ -79,6 +106,9 @@ Disable the module in the manager when reachable and restart normally. A package
 
 ## Build and test
 
+<details>
+<summary>Build instructions and performance notes</summary>
+
 Use JDK 21, the Android SDK with platform 36 and Build Tools 35.0.0, and the checked-in Gradle 8.13 wrapper. Set `ANDROID_HOME` locally. The first build needs access to the dependency repositories.
 
 ```sh
@@ -89,6 +119,10 @@ The non-debuggable local beta is written to `diag/build/outputs/apk/beta/diag-be
 
 The local renderer benchmarks measure CPU work in Robolectric. A 120 Hz device has about 8.33 ms per frame. Sustained frame delivery needs an on-device trace with the launcher, System UI and compositor running together.
 
+</details>
+
 ## License and credits
+
+[Project website](https://smileystudiosde.github.io/NativeIsland/) · [All releases](https://github.com/SmileyStudiosde/NativeIsland/releases)
 
 NativeIsland is licensed under the [GNU General Public License, version 3](LICENSE). The Gradle wrapper and third-party dependencies retain their respective licenses. The Xposed API is compile-only. [AOSPisland](https://github.com/FaroqueTech0/AOSPisland) informed the event design. NativeIsland is an independent project with no affiliation to Google or Spotify.

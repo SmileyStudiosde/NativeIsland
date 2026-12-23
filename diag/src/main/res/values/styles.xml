@@ -1,0 +1,10 @@
+<resources>
+    <string-array name="scope"><item>com.google.android.apps.nexuslauncher</item><item>com.android.launcher3</item><item>com.android.systemui</item></string-array>
+    <style name="DiagTheme" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#0C0D16</item>
+        <item name="android:colorAccent">#C6BCFF</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:fontFamily">sans</item>
+    </style>
+</resources>

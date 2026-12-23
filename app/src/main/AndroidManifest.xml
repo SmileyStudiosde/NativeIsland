@@ -1,0 +1,19 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
+    <uses-permission android:name="${applicationId}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" tools:node="remove"/>
+    <permission android:name="${applicationId}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" tools:node="remove"/>
+    <application android:allowBackup="false" android:dataExtractionRules="@xml/backup_rules" android:label="NativeIsland Lab"
+        android:icon="@drawable/ic_lab" android:theme="@style/Theme.Lab"
+        android:hardwareAccelerated="true" android:supportsRtl="true">
+        <receiver android:name="androidx.profileinstaller.ProfileInstallReceiver" tools:node="remove"/>
+        <service android:name=".SessionAccess" android:label="NativeIsland Lab · Medien" android:exported="false" android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter><action android:name="android.service.notification.NotificationListenerService"/></intent-filter>
+            <meta-data android:name="android.service.notification.default_filter_types" android:value=""/>
+        </service>
+        <activity android:name=".MainActivity" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

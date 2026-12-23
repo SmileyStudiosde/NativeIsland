@@ -87,8 +87,6 @@ Use JDK 21, the Android SDK with platform 36 and Build Tools 35.0.0, and the che
 
 The non-debuggable local beta is written to `diag/build/outputs/apk/beta/diag-beta.apk`. Gradle signs it with your local debug key. A rebuild with a different key cannot update an existing installation. No signing keys are included. The separate release variant is reserved for distribution signing.
 
-[Architecture](ARCHITECTURE.md) · [Rendering measurements](PERFORMANCE.md) · [Compatibility notes](COMPATIBILITY.md)
-
 The local renderer benchmarks measure CPU work in Robolectric. A 120 Hz device has about 8.33 ms per frame. Sustained frame delivery needs an on-device trace with the launcher, System UI and compositor running together.
 
 ## License and credits

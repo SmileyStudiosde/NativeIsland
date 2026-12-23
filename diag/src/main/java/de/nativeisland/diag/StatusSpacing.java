@@ -53,7 +53,7 @@ final class StatusSpacing {
         if (center!=null) center.release();
         left=right=center=null;
     }
-    // These are host resources, outside the module R table. See ARCHITECTURE.md.
+    // These are host resources, outside the module R table.
     @android.annotation.SuppressLint("ResourceType")
     private void update() {
         try {

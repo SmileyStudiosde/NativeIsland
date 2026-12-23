@@ -10,7 +10,7 @@ Sprachwahl Deutsch oder Englisch beim ersten Start und jederzeit unter Info bezi
 - Angeheftete Statuskarte, interaktive Landschaftsvorschau, Design-, Bewegungs- und Ereignisbereiche. Technisches Protokoll unter Info. Abschaltbare Haptik für das Öffnen und Schließen.
 - Hardware-Layer für Flug und Island. Abbau nach Flugende und weniger überflüssige Zeichenaufrufe. Unveränderte Übergabe und Kameraposition bei Standardwerten.
 - Gemeinsame Ausrichtung per WindowInsets, X- und Y-Regler, experimenteller Launcher3- und Multi-Pixel-Pfad. Neue Protokollversion V15 erfordert einen Neustart.
-- Englische README, GPLv3 und eine separat baubare Test-Beta. [Kompatibilität](COMPATIBILITY.md) · [Messwerte](PERFORMANCE.md)
+- Englische README, GPLv3 und eine separat baubare Test-Beta. [Kompatibilität](https://github.com/SmileyStudiosde/NativeIsland/blob/v0.9.1-beta/COMPATIBILITY.md) · [Messwerte](https://github.com/SmileyStudiosde/NativeIsland/blob/v0.9.1-beta/PERFORMANCE.md)
 
 ---
 
@@ -19,13 +19,13 @@ Sprachwahl Deutsch oder Englisch beim ersten Start und jederzeit unter Info bezi
 - Eigene, aufklappbare Karten für Taschenlampe, Timer, Wecker, Laden, niedrigen Akku, Bluetooth, Klingelmodus, Nachrichten, Anrufe, Downloads und Bildschirmaufnahme. Lade- und Akkuzustände teilen sich die Batterieansicht.
 - Direkte Auswahl der gestapelten Aktivitäten. Benachrichtigungsaktionen und Antworten mit Prüfung des aktuellen Eintrags. Optionale Zugriffe für Bluetooth und Stummmodus.
 - Transparent vorbereitete Vollbildansicht, gemeinsame Fensterkoordinaten, breiterer Metaball-Hals und spätere Pillenbildung. Gleiche Kontur beim Öffnen bis zur Android-Übergabe.
-- Diagnose COORDS_OK, Test der Fensterkontur und der Speicherdaten sowie [Vollbildmessung](PERFORMANCE.md). [Update und Referenzvergleich](PHASE82.md).
+- Diagnose COORDS_OK, Test der Fensterkontur und der Speicherdaten sowie [Vollbildmessung](https://github.com/SmileyStudiosde/NativeIsland/blob/v0.9.1-beta/PERFORMANCE.md). [Update und Referenzvergleich](https://github.com/SmileyStudiosde/NativeIsland/blob/v0.9.1-beta/PHASE82.md).
 
 ---
 
 # 0.8.1-beta · VersionCode 13
 
-Früher SystemUI-Start für alle Profile, getrennte Bestätigung zweier Brückenbilder und elastische Statusleistenabstände. [Test und Neustart](PHASE81.md)
+Früher SystemUI-Start für alle Profile, getrennte Bestätigung zweier Brückenbilder und elastische Statusleistenabstände. [Test und Neustart](https://github.com/SmileyStudiosde/NativeIsland/blob/v0.9.1-beta/PHASE81.md)
 
 ---
 
@@ -35,7 +35,7 @@ Früher SystemUI-Start für alle Profile, getrennte Bestätigung zweier Brücken
 - Neues Standardprofil Liquid Stream (Referenz) mit zusammenhängender Bézierbrücke, Rückwärtsbewegung und Reglern für Sog, Nachschwingen und Expand-Bounciness. Die Kameraausrichtung aus 0.7.1 bleibt erhalten.
 - Neue Glas-Tasten mit haptischer Rückmeldung. Neuer Bereich Events für Timer, Wecker, Anruf, Bildschirmaufnahme, Downloads, Laden, niedrigen Akku, Bluetooth-Audio, Klingelmodus, Taschenlampe, Nachrichten, Aktivitätsblasen und Sperrbildschirm.
 - Alle Event-Optionen starten ausgeschaltet. Neue optionale Kamerafreigabe für das Ausschalten der Taschenlampe. Geschützte Nachrichtenvorschau mit ausgewählten Schnellaktionen.
-- [Update auf Protokoll V12](PHASE8.md) mit vollständigem Neustart. [Messwerte](PERFORMANCE.md) und [Projektstand](PROJECT_STATUS.md).
+- [Update auf Protokoll V12](https://github.com/SmileyStudiosde/NativeIsland/blob/v0.9.1-beta/PHASE8.md) mit vollständigem Neustart. [Messwerte](https://github.com/SmileyStudiosde/NativeIsland/blob/v0.9.1-beta/PERFORMANCE.md) und [Projektstand](https://github.com/SmileyStudiosde/NativeIsland/blob/v0.9.1-beta/PROJECT_STATUS.md).
 
 ---
 
@@ -44,7 +44,7 @@ Früher SystemUI-Start für alle Profile, getrennte Bestätigung zweier Brücken
 - Standardhöhe 36 dp und Kameramitte −3 dp wie bei 0.6.1. Y-Offset von −10 bis +64 dp, Viertel-dp-Schritte und gezielter Reset der Kameraposition.
 - Stärkerer vertikaler Sog, früher schmaler werdendes Fenster und ein gedämpfter Impuls um die feste Zielmitte. Der Launcher übergibt die ruhende Kontur an SystemUI.
 - Langer Druck dehnt die Island vor dem nativen App-Start nach unten. Beim Tippen erreichen Breite und Höhe ihr Ziel zeitversetzt.
-- Neue V11-Nachrichtennamen trennen alte und neue Y-Koordinaten. [Anleitung und Test](PHASE71.md).
+- Neue V11-Nachrichtennamen trennen alte und neue Y-Koordinaten. [Anleitung und Test](https://github.com/SmileyStudiosde/NativeIsland/blob/v0.9.1-beta/PHASE71.md).
 
 ---
 
@@ -55,7 +55,7 @@ Früher SystemUI-Start für alle Profile, getrennte Bestätigung zweier Brücken
 - Gemeinsame Bézier-Kontur beim Andocken, Öffnen, Schließen und Wischen. Clip für die gesamte Medienansicht.
 - Pure AMOLED Liquid und Liquid Glass mit getrennten Reglern für Glanzrand und Cover-Glow, gewichteter Coverfarbe und animierter Vorschau.
 - V10 für die erweiterten Einstellungen. Bestehende Geräteprüfungen, Schalter, automatische Fehlerabschaltung und Scope bleiben bestehen.
-- Lokale Pixeltests und Zeitmessungen sind in [PERFORMANCE.md](PERFORMANCE.md) dokumentiert. [Update und Referenzanalyse](PHASE7.md).
+- Lokale Pixeltests und Zeitmessungen sind in [PERFORMANCE.md](https://github.com/SmileyStudiosde/NativeIsland/blob/v0.9.1-beta/PERFORMANCE.md) dokumentiert. [Update und Referenzanalyse](https://github.com/SmileyStudiosde/NativeIsland/blob/v0.9.1-beta/PHASE7.md).
 
 ---
 
@@ -82,7 +82,7 @@ Früher SystemUI-Start für alle Profile, getrennte Bestätigung zweier Brücken
 - Optionaler zweiter LSPosed-Scope für die vorhandene Systemleiste. Eigene Freigabe, geprüfter Start, Abschaltung und Rückweg. Keine Änderung an PLE, Pixel Motion Suite oder Iconify.
 - Direkte Flugmeldungen mit Seriennummer und Frame-Bestätigung. SYSTEMUI_OK und BAR_FRAME ergänzen das Protokoll.
 - Kurzer Tap startet Spotify mit der Systemanimation aus der Island. Langer Druck öffnet Cover, Songinfos und die verfügbaren Transporttasten. Bei Pause verschwindet die kompakte Ansicht.
-- VersionCode 7, V7-Nachrichten. Nach dem Update vollständig neu starten. [Anleitung](PHASE6B.md).
+- VersionCode 7, V7-Nachrichten. Nach dem Update vollständig neu starten. [Anleitung](https://github.com/SmileyStudiosde/NativeIsland/blob/v0.9.1-beta/PHASE6B.md).
 
 ---
 
@@ -101,7 +101,7 @@ Früher SystemUI-Start für alle Profile, getrennte Bestätigung zweier Brücken
 - Update von NativeIsland Diagnose, versionCode 5. Separate, standardmäßig deaktivierte Freigabe für echte Spotify-Fenster. Neue Verbindungsaktionen für den Prozesswechsel.
 - Task- und Medienzuordnung vor Erstellung der FloatingIconView. Cutout-Ziel und eigene Federparameter pro bestätigter Geste.
 - Gemeinsame Form für den echten Fensterpfad und die Launcher-Island. Bedingte Überblendung, Cover, Akzent und animierte Balken.
-- Auf Home beschränkt. Keine weiteren LSPosed-Zielpakete. [Test und Grenzen](PHASE5.md).
+- Auf Home beschränkt. Keine weiteren LSPosed-Zielpakete. [Test und Grenzen](https://github.com/SmileyStudiosde/NativeIsland/blob/v0.9.1-beta/PHASE5.md).
 
 ---
 

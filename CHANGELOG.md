@@ -1,3 +1,9 @@
+# 0.9.1-beta · VersionCode 16
+
+Sprachwahl Deutsch oder Englisch beim ersten Start und jederzeit unter Info beziehungsweise About. Die Wahl bleibt lokal gespeichert. Die Dokumentation enthält die bestätigten Gerätetests bis 0.9.0-beta und die Kompatibilität mit Pixel Motion Suite und Pixel Launcher Enhanced (PLE).
+
+---
+
 # v0.9.0-beta · VersionCode 15
 
 - Bouncy als Startprofil für neue Nutzer. Liquid Stream (Referenz) und alle übrigen Profile bleiben wählbar. Übernahme vorhandener Einstellungen aus 0.8.2.

@@ -24,6 +24,42 @@ import org.robolectric.annotation.*;
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 public class DashboardTest {
     private static final int UID=12346;
+    @Test public void languageChoicePersistsAcrossRestartAndCanChange() throws Exception {
+        Controller c=fixture();
+        var prefs=c.getSharedPreferences("interface",0);
+        prefs.edit().clear().apply();
+        var ctrl=Robolectric.buildActivity(Dashboard.class).setup();
+        var choose=Dashboard.class.getDeclaredMethod("selectLanguage",String.class);
+        choose.setAccessible(true);
+        var label=Dashboard.class.getDeclaredMethod("labelOf",int.class);
+        label.setAccessible(true);
+        for(String page:new String[]{"Welcome","English","German"}) {
+            Dashboard d=ctrl.get();
+            if (!page.equals("Welcome")) {
+                boolean english=page.equals("English");
+                choose.invoke(d,english?"en":"de");
+                ctrl.pause().stop().destroy();
+                ctrl=Robolectric.buildActivity(Dashboard.class).setup();
+                d=ctrl.get();
+                assertEquals(english?"Quick setup":"Schnellstart",label.invoke(d,R.string.ui_quick_setup));
+            }
+            for(int frame=0;frame<16;frame++) {
+                shadowOf(Looper.getMainLooper()).idle();
+                shadowOf(Looper.getMainLooper()).idleFor(18,TimeUnit.MILLISECONDS);
+            }
+            View root=d.getWindow().getDecorView();
+            Bitmap b=Bitmap.createBitmap(root.getWidth(),root.getHeight(),Bitmap.Config.ARGB_8888);
+            root.draw(new Canvas(b));
+            File dir=new File(System.getProperty("nativeisland.previewDir"));
+            dir.mkdirs();
+            try(var stream=new FileOutputStream(new File(dir,page+".png"))) {
+                assertTrue(b.compress(Bitmap.CompressFormat.PNG,100,stream));
+            }
+            assertFalse(c.live());
+        }
+        assertEquals("de",prefs.getString("language",null));
+        ctrl.pause().stop().destroy();
+    }
     private static Field field(Object self,String name) throws Exception {
         Field f=self.getClass().getDeclaredField(name);
         f.setAccessible(true);
@@ -42,6 +78,7 @@ public class DashboardTest {
     }
     // Local control-plane fixture. Never registers an Xposed module or a real launcher.
     private static Controller fixture() throws Exception {
+        RuntimeEnvironment.getApplication().getSharedPreferences("interface",0).edit().putString("language","de").apply();
         Controller c=(Controller)RuntimeEnvironment.getApplication();
         field(c,"bootstrapped").setBoolean(c,true);
         field(c,"prefs").set(c,prefs(c));

@@ -1,4 +1,4 @@
-# v0.9.0-beta · Vor dem Test
+# v0.9.1-beta · Vor dem Test
 
 Der folgende Gerätecheck mit cheetah gilt nur für das Referenzgerät. Auf anderen ROMs muss der eigene Rückweg vor dem Einschalten separat geprüft werden. Der Scope besteht aus dem aktiven System-Launcher und optional System UI. Bei Problemen Master aus, NativeIsland im LSPosed-Manager deaktivieren und normal neu starten. Keine Launcher- oder SystemUI-Daten löschen. Die Fehlerdiagnose und die bewusste Freigabe nach einer Störung liegen jetzt unter Info → Developer & Diagnostics. V15 erfordert nach Installation einen vollständigen Neustart.
 
@@ -13,11 +13,11 @@ Bei Auffälligkeiten Master aus. Im Manager zuerst NativeIsland deaktivieren, be
 
 # Rückweg vor dem ersten Diagnoseversuch
 
-**Nur für NativeIsland 0.9.0-beta, Paket de.nativeisland.diag, versionCode 15, Nutzer 0.** NativeIsland Lab 0.2.0 ist ein anderes Paket. Die Befehle unten lassen PLE, Pixel Motion Suite, Iconify, Launcher-Daten und SystemUI-Pakete unangetastet. Keine vollständige Sicherheit, die Beta kann eine laufende Home-Animation verändern. Bei einem Fehler zuerst den Master ausschalten. Der bereits gewählte Zielpfad lässt sich nicht garantiert zurücksetzen.
+**Nur für NativeIsland 0.9.1-beta, Paket de.nativeisland.diag, versionCode 16, Nutzer 0.** NativeIsland Lab 0.2.0 ist ein anderes Paket. Die Befehle unten lassen PLE, Pixel Motion Suite, Iconify, Launcher-Daten und SystemUI-Pakete unangetastet. Keine vollständige Sicherheit, die Beta kann eine laufende Home-Animation verändern. Bei einem Fehler zuerst den Master ausschalten. Der bereits gewählte Zielpfad lässt sich nicht garantiert zurücksetzen.
 
 ## Was bereits geprüft wurde
 
-Auf dem angeschlossenen, vollständig gestarteten Pixel 7 Pro wurde [check-recovery.sh](check-recovery.sh) ohne Zustandsänderung ausgeführt. ADB war autorisiert, cheetah und Nutzer 0 wurden bestätigt. Der auf diesem ROM installierte Paket- und Aktivitätsmanager führt force-stop, disable-user und uninstall mit den angegebenen Nutzeroptionen in seiner Hilfe. Bei der ursprünglichen Vorprüfung war die Diagnose-App noch nicht installiert. Später wurde 0.3.0 vom Nutzer installiert. Die unten angegebene Versionssperre 15 gilt nur nach dem Update auf 0.9.0-beta. Kein Stopp, keine Deaktivierung, kein Reboot, kein Safe Mode, kein simulierter Launcher-Absturz und keine Deinstallation auf dem Pixel. Diese Wege wurden **nicht im Ernstfall getestet**. Das Gerät kann bei frühem Boot oder gesperrtem Bildschirm für ADB unerreichbar sein.
+Auf dem angeschlossenen, vollständig gestarteten Pixel 7 Pro wurde [check-recovery.sh](check-recovery.sh) ohne Zustandsänderung ausgeführt. ADB war autorisiert, cheetah und Nutzer 0 wurden bestätigt. Der auf diesem ROM installierte Paket- und Aktivitätsmanager führt force-stop, disable-user und uninstall mit den angegebenen Nutzeroptionen in seiner Hilfe. Bei der ursprünglichen Vorprüfung war die Diagnose-App noch nicht installiert. Später wurde 0.3.0 vom Nutzer installiert. Die unten angegebene Versionssperre 16 gilt nur nach dem Update auf 0.9.1-beta. Kein Stopp, keine Deaktivierung, kein Reboot, kein Safe Mode, kein simulierter Launcher-Absturz und keine Deinstallation auf dem Pixel. Diese Wege wurden **nicht im Ernstfall getestet**. Das Gerät kann bei frühem Boot oder gesperrtem Bildschirm für ADB unerreichbar sein.
 
 ## Vor dem Aktivieren
 
@@ -37,7 +37,7 @@ adb shell pm path --user 0 de.nativeisland.diag
 adb shell dumpsys package de.nativeisland.diag | grep -E 'versionCode=|versionName='
 ```
 
-Erwartet sind device, cheetah und 0 sowie nach manueller Installation der Diagnose-APK ein Pfad und versionCode 15. Bei Abweichung, fehlendem Zugriff oder unerreichbarem Manager nicht starten. Optional nach Installation und vor der LSPosed-Aktivierung nur die neue Diagnose-App mit dem unten genannten force-stop beenden, sie anschließend manuell wieder öffnen. Das prüft die Adressierung, aber keinen Launcher-Crash.
+Erwartet sind device, cheetah und 0 sowie nach manueller Installation der Diagnose-APK ein Pfad und versionCode 16. Bei Abweichung, fehlendem Zugriff oder unerreichbarem Manager nicht starten. Optional nach Installation und vor der LSPosed-Aktivierung nur die neue Diagnose-App mit dem unten genannten force-stop beenden, sie anschließend manuell wieder öffnen. Das prüft die Adressierung, aber keinen Launcher-Crash.
 
 ## Wenn die Oberfläche noch bedienbar ist
 
@@ -66,7 +66,7 @@ Erwartet wird package:de.nativeisland.diag in der zweiten Ausgabe. Das Sperren d
 Wenn das Problem fortbesteht und du die Diagnose-App einschließlich eigener Einstellungen entfernen möchtest, ist die gezielte Deinstallation der nächste Schritt.
 
 ```bash
-adb shell pm uninstall --user 0 --versionCode 15 de.nativeisland.diag
+adb shell pm uninstall --user 0 --versionCode 16 de.nativeisland.diag
 adb shell pm list packages --user 0 de.nativeisland.diag
 ```
 

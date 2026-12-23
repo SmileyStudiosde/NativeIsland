@@ -1,6 +1,6 @@
 # NativeIsland
 
-**v0.9.0-beta** · Android · LSPosed · [GPL-3.0-only](LICENSE)
+**v0.9.1-beta** · Android · LSPosed · [GPL-3.0-only](LICENSE)
 
 [Project website](https://smileystudiosde.github.io/NativeIsland/) · [Pre-releases](https://github.com/Smileystudiosde/NativeIsland/releases) · [Changelog](CHANGELOG.md) · [Recovery](RECOVERY.md)
 
@@ -9,6 +9,10 @@ NativeIsland is a **Dynamic Island for Android**. Control Spotify and see timers
 > **Beta warning** — NativeIsland runs inside your launcher and, if enabled, System UI. A ROM update can change their internal interfaces. Check your recovery options before enabling the module. The master switch starts off. The signed test build uses the same local development certificate as the 0.8.2 beta for in-place upgrades.
 
 <img src="artwork/start.png" width="320" alt="NativeIsland settings with the master switch off and a live Bouncy preview">
+
+## Language
+
+Choose **English** or **Deutsch** on first launch. Change it at any time under **About / Info**. The settings app remembers your choice on this device.
 
 ## What you can do
 
@@ -22,7 +26,7 @@ NativeIsland is a **Dynamic Island for Android**. Control Spotify and see timers
 
 | Environment | Current evidence |
 | --- | --- |
-| Pixel 7 Pro, Android 17 CP2A.260605.016, Pixel Launcher 907, LSPosed API 102 with legacy support | Reference setup. The owner tested every build through v0.9.0-beta on this device. |
+| Pixel 7 Pro, Android 17 CP2A.260605.016, Pixel Launcher 907, LSPosed API 102 with legacy support | Reference setup. The owner tested every previous build through v0.9.0-beta on this device. |
 | Pixel 6, 7, 8, 9 and 10 families, including Pro and a variants | Experimental. Automatic positioning uses actual display insets. Each launcher and System UI build must pass the runtime checks. |
 | AOSP ROMs with platform-signed Launcher3 and Quickstep | Experimental. A matching package name alone is insufficient. Required classes, methods, fields and signing identity must be present. |
 | Other home apps, secondary users, external displays, landscape and multi-window gestures | Outside this beta's supported morph path. |
@@ -36,7 +40,7 @@ The APK requires Android 14 or newer. The module currently limits activation to 
 ## Install and connect
 
 1. Make sure your LSPosed manager is accessible and supports the legacy Xposed entry point. Check that you can disable the module and that your recovery computer is already authorized for ADB. Turn off any competing built-in island.
-2. Turn off NativeIsland before updating. Install `NativeIsland-0.9.0-beta.apk` over the matching signed beta. The module package is `de.nativeisland.diag`. The separate Lab app is unnecessary.
+2. Turn off NativeIsland before updating. Install `NativeIsland-0.9.1-beta.apk` over the matching signed beta. The module package is `de.nativeisland.diag`. The separate Lab app is unnecessary.
 3. Enable NativeIsland in LSPosed. Select **only your current default launcher**, then add System UI for the persistent island and cards.
 
 | LSPosed package | When to select it |
@@ -46,10 +50,10 @@ The APK requires Android 14 or newer. The module currently limits activation to 
 | `com.android.systemui` | Persistent island, touch controls, event cards and reverse morph |
 
 4. Reboot fully so both hosts load protocol V15. Do not select Android Framework, system_server, Spotify or other modules. First check normal home gestures, the shade and lock screen with the master switch off.
-5. Open **NativeIsland → Start** and choose **Verbindung prüfen**. Grant notification access via **Zugriff einrichten** if you want playback and live events. Select **Spotify-Status**, **Spotify-Morph** and optionally **SystemUI-Island**. Confirm that you checked recovery and scope, then switch on the master.
+5. Open **NativeIsland → Home / Start** and choose **Check connection / Verbindung prüfen**. Grant notification access via **Set up access / Zugriff einrichten** if you want playback and live events. Select **Spotify-Status**, **Spotify-Morph** and optionally **SystemUI-Island**. Confirm that you checked recovery and scope, then switch on the master.
 6. Start a track in Spotify and swipe home. Compare a slow swipe and a fast flick. Open another app, tap the player and tap outside it. Check the haptic setting, then repeat with Liquid Stream. Pause playback and verify that the media island clears.
 
-If the connection fails, look under **Info → Developer & Diagnostics**. A successful connection only establishes communication. Later checks can still reject the host. A process restart or safety lock requires manual reconnection.
+If the connection fails, look under **About / Info → Developer & Diagnostics**. A successful connection only establishes communication. Later checks can still reject the host. A process restart or safety lock requires manual reconnection.
 
 ## Permissions and privacy
 

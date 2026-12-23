@@ -33,6 +33,37 @@ import java.util.Locale
 import kotlin.math.*
 
 class Dashboard : ComponentActivity() {
+    private var language by mutableStateOf("")
+    private val english get() = language=="en"
+    private val uiLocale get() = if(english) Locale.ENGLISH else Locale.GERMAN
+    private lateinit var labels:android.content.Context
+    private fun labelOf(id:Int):String { check(language.isNotEmpty()); return labels.getString(id) }
+    private fun selectLanguage(tag:String) {
+        require(tag=="de" || tag=="en")
+        labels=createConfigurationContext(android.content.res.Configuration(resources.configuration).apply {
+            setLocale(Locale.forLanguageTag(tag))
+        })
+        getSharedPreferences("interface",0).edit().putString("language",tag).apply()
+        language=tag
+    }
+    @Composable private fun Languages() {
+        Text("Deutsch / English",color=MaterialTheme.colorScheme.onSurface,style=MaterialTheme.typography.titleMedium)
+        Row(horizontalArrangement=Arrangement.spacedBy(12.dp)) {
+            for ((code,title) in listOf("de" to "Deutsch","en" to "English")) {
+                FilterChip(language==code,{if(language!=code) { selectLanguage(code); recreate() }},label={Text(title)},modifier=Modifier.weight(1f))
+            }
+        }
+    }
+    @Composable private fun Welcome() {
+        Box(Modifier.fillMaxSize().background(ink).safeDrawingPadding().padding(20.dp),contentAlignment=Alignment.Center) {
+            Panel {
+                Symbol(0,mint)
+                Text("NativeIsland",color=MaterialTheme.colorScheme.onSurface,style=MaterialTheme.typography.headlineMedium,fontWeight=FontWeight.Bold)
+                Text("Sprache wählen · Choose your language",color=mist)
+                Languages()
+            }
+        }
+    }
     private val ctl get() = application as Controller
     private val navigation=mutableIntStateOf(0)
     private var revision by mutableIntStateOf(0)
@@ -40,10 +71,13 @@ class Dashboard : ComponentActivity() {
     private var foreground by mutableStateOf(false)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        getSharedPreferences("interface",0).getString("language",null)?.let {
+            if(it=="de" || it=="en") selectLanguage(it)
+        }
         enableEdgeToEdge(statusBarStyle=androidx.activity.SystemBarStyle.dark(android.graphics.Color.TRANSPARENT))
         setContent {
             val system=dynamicDarkColorScheme(this)
-            MaterialTheme(colorScheme=glassTheme.copy(primary=androidx.compose.ui.graphics.lerp(lilac,system.primary,.22f))) { Screen(revision) }
+            MaterialTheme(colorScheme=glassTheme.copy(primary=androidx.compose.ui.graphics.lerp(lilac,system.primary,.22f))) { if(language.isEmpty()) Welcome() else Screen(revision,language) }
         }
     }
     override fun onStart() {
@@ -66,20 +100,20 @@ class Dashboard : ComponentActivity() {
     override fun onStop() { ctl.changed=null; super.onStop() }
 
     @Composable private fun playback(enabled:Boolean):String {
-        var label by remember(enabled) { mutableStateOf("Inaktiv") }
-        DisposableEffect(enabled) {
+        var label by remember(enabled,language) { mutableStateOf(labelOf(R.string.ui_inactive)) }
+        DisposableEffect(enabled,language) {
             val manager=getSystemService(MediaSessionManager::class.java)
             val accessName=ComponentName(this@Dashboard,PlaybackAccess::class.java)
             var player:MediaController?=null
             val callback=object:MediaController.Callback() {
                 override fun onPlaybackStateChanged(state:PlaybackState?) {
                     label=when(state?.state) {
-                        PlaybackState.STATE_PLAYING -> "Spielt"
-                        PlaybackState.STATE_PAUSED -> "Pausiert"
-                        else -> "Inaktiv"
+                        PlaybackState.STATE_PLAYING -> labelOf(R.string.ui_playing)
+                        PlaybackState.STATE_PAUSED -> labelOf(R.string.ui_paused)
+                        else -> labelOf(R.string.ui_inactive)
                     }
                 }
-                override fun onSessionDestroyed() { label="Inaktiv" }
+                override fun onSessionDestroyed() { label=labelOf(R.string.ui_inactive) }
             }
             val listener=MediaSessionManager.OnActiveSessionsChangedListener { sessions ->
                 runCatching {
@@ -87,12 +121,12 @@ class Dashboard : ComponentActivity() {
                     player=sessions?.singleOrNull { it.packageName==MediaFeed.PKG }
                     player?.registerCallback(callback)
                     callback.onPlaybackStateChanged(player?.playbackState)
-                }.onFailure { label="Unbekannt" }
+                }.onFailure { label=labelOf(R.string.ui_unknown) }
             }
             if(enabled) runCatching {
                 manager.addOnActiveSessionsChangedListener(listener,accessName)
                 listener.onActiveSessionsChanged(manager.getActiveSessions(accessName))
-            }.onFailure {label="Zugriff prüfen"}
+            }.onFailure {label=labelOf(R.string.ui_check_access)}
             onDispose {
                 if(enabled) {
                     runCatching { manager.removeOnActiveSessionsChangedListener(listener) }
@@ -103,7 +137,7 @@ class Dashboard : ComponentActivity() {
         return label
     }
 
-    @Composable private fun Screen(rev:Int) {
+    @Composable private fun Screen(rev:Int,localeTag:String) {
         val c=ctl
         val colors=MaterialTheme.colorScheme
         var tab by navigation
@@ -128,89 +162,89 @@ class Dashboard : ComponentActivity() {
         val unsupported=c.phase==Controller.Phase.UNSUPPORTED
         val noReply=!linked && !probing && !live && idle && reason.startsWith("Keine Antwort")
         val label=when {
-            locked -> "Sicherheitssperre"
-            noReply -> "Keine Antwort"
-            unsupported -> "Nicht kompatibel"
-            active && c.systemBar() && !c.barConnected() -> "Island verbindet …"
-            active -> "Aktiv"
-            probing || live -> "Verbinde …"
-            linked && safety -> "Bereit"
-            linked -> "Verbunden"
-            else -> "Einrichtung nötig"
+            locked -> labelOf(R.string.ui_safety_lock)
+            noReply -> labelOf(R.string.ui_no_response)
+            unsupported -> labelOf(R.string.ui_unsupported)
+            active && c.systemBar() && !c.barConnected() -> labelOf(R.string.ui_connecting_island)
+            active -> labelOf(R.string.ui_active)
+            probing || live -> labelOf(R.string.ui_connecting)
+            linked && safety -> labelOf(R.string.ui_ready)
+            linked -> labelOf(R.string.ui_connected)
+            else -> labelOf(R.string.ui_setup_required)
         }
         Scaffold(topBar={
-            Master(live,idle && linked && safety,label) {
+            Master(english,live,idle && linked && safety,label) {
                 if(it) c.start(media && access,mirror,morph && access,bar) else c.stop()
             }
-        },bottomBar={Dock(tab){tab=it}}) { inset ->
+        },bottomBar={Dock(tab,english){tab=it}}) { inset ->
             key(tab) {
                 Column(Modifier.fillMaxSize().padding(inset).verticalScroll(rememberScrollState()).padding(16.dp,6.dp,16.dp,24.dp),
                     verticalArrangement=Arrangement.spacedBy(14.dp)) {
                     if(tab in 0..2) Preview(config)
                     Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(10.dp)) {
                         Symbol(if(tab==0)7 else tab,lilac)
-                        Text(listOf("Schnellstart","Animationen","Design & Position","Über NativeIsland","Live-Events & Module")[tab],
+                        Text(listOf(labelOf(R.string.ui_quick_setup),labelOf(R.string.ui_animations),labelOf(R.string.ui_design_position),labelOf(R.string.ui_about_nativeisland),labelOf(R.string.ui_live_events_modules))[tab],
                             fontSize=22.sp,letterSpacing=(-.5).sp,fontWeight=FontWeight.SemiBold)
                     }
                     when(tab) {
                         0 -> {
                             Panel {
                                 Text(when {
-                                    unsupported -> "Launcher nicht unterstützt"
-                                    locked -> "Island angehalten"
-                                    active -> "Verbindung aktiv"
-                                    linked -> "Launcher verbunden"
-                                    else -> "Launcher verbinden"
+                                    unsupported -> labelOf(R.string.ui_unsupported_launcher)
+                                    locked -> labelOf(R.string.ui_island_paused)
+                                    active -> labelOf(R.string.ui_connection_active)
+                                    linked -> labelOf(R.string.ui_launcher_connected)
+                                    else -> labelOf(R.string.ui_connect_launcher)
                                 },style=MaterialTheme.typography.titleMedium)
                                 Text(when {
-                                    unsupported -> "Wähle einen unterstützten System-Launcher als Standard. Details findest du unter Info."
-                                    noReply -> "Prüfe in LSPosed, ob NativeIsland für deine Start-App aktiv ist. Starte das Gerät nach einem Update neu."
-                                    locked -> "Prüfe zuerst den Rückweg und die Details unter Info."
-                                    live -> "Zum Ändern der Einrichtung schalte die Island kurz aus."
-                                    linked -> "Wähle die Funktionen unten und bestätige den Rückweg. Danach kannst du die Island oben einschalten."
-                                    else -> "Wähle in LSPosed deinen Launcher und für die Island auch System UI. Starte das Gerät danach neu."
+                                    unsupported -> labelOf(R.string.ui_choose_a_supported_system_launcher_as_yo)
+                                    noReply -> labelOf(R.string.ui_check_your_home_app_in_lsposed_restart_y)
+                                    locked -> labelOf(R.string.ui_check_the_recovery_steps_and_details_und)
+                                    live -> labelOf(R.string.ui_switch_off_the_island_to_change_your_set)
+                                    linked -> labelOf(R.string.ui_choose_features_below_and_confirm_your_r)
+                                    else -> labelOf(R.string.ui_select_your_launcher_in_lsposed_and_add)
                                 },color=mist,style=MaterialTheme.typography.bodyMedium)
                                 if (!live && !unsupported) Button(onClick={c.probe()},enabled=(idle || locked) && !probing) {
-                                    Text(if(probing) "Prüfung läuft …" else "Verbindung prüfen")
+                                    Text(if(probing) labelOf(R.string.ui_checking) else labelOf(R.string.ui_check_connection))
                                     Spacer(Modifier.width(10.dp));Symbol(6,ink,Modifier.size(18.dp))
                                 }
                             }
                             Panel {
                                 Text("Spotify  ·  "+when {
-                                    !access->"Zugriff fehlt"
-                                    !checking->"Aus"
+                                    !access->labelOf(R.string.ui_access_required)
+                                    !checking->labelOf(R.string.ui_off)
                                     else->status
                                 },style=MaterialTheme.typography.titleMedium)
-                                if (!access) TextButton(onClick={dialog=1}) { Text("Zugriff einrichten") }
-                                Toggle("Spotify-Status",if(live)c.sampling() else media,access && idle) {
+                                if (!access) TextButton(onClick={dialog=1}) { Text(labelOf(R.string.ui_set_up_access)) }
+                                Toggle(labelOf(R.string.ui_spotify_status),if(live)c.sampling() else media,access && idle) {
                                     media=it
                                     if (!it) morph=false
                                 }
-                                Toggle("Spotify-Morph",if(live)c.morphing() else morph,idle && media && access) {morph=it}
-                                Toggle("SystemUI-Island",if(live)c.systemBar() else bar,idle && media && access && morph) {bar=it}
+                                Toggle(labelOf(R.string.ui_spotify_morph),if(live)c.morphing() else morph,idle && media && access) {morph=it}
+                                Toggle(labelOf(R.string.ui_system_ui_island),if(live)c.systemBar() else bar,idle && media && access && morph) {bar=it}
                                 if (if(live)c.systemBar() else bar) {
-                                    Text("Benötigt zusätzlich System UI im Scope. Titel, Künstler und Cover werden an das SystemUI-Panel übertragen. Tippen erweitert die Island, langes Drücken öffnet Spotify. Nach links wischen für den nächsten Titel, nach rechts für den vorherigen.",style=MaterialTheme.typography.bodySmall)
+                                    Text(labelOf(R.string.ui_include_system_ui_in_the_scope_it_receiv),style=MaterialTheme.typography.bodySmall)
                                 }
-                                Text("Beim Morph erhält der Launcher Status und kleines Cover. Ohne Morph läuft nur die Diagnose.",style=MaterialTheme.typography.bodySmall)
+                                Text(labelOf(R.string.ui_the_launcher_receives_playback_status_an),style=MaterialTheme.typography.bodySmall)
                             }
                             if (!live && !locked && linked) Row(verticalAlignment=Alignment.CenterVertically) {
                                 Checkbox(safety,{safety=it},enabled=idle && c.connected())
-                                Text(if (Protocol.reference()) "ADB-Rückweg und ausgewählten Scope geprüft" else "Experimenteller Modus · Rückweg und Scope geprüft",style=MaterialTheme.typography.bodyMedium)
+                                Text(if (Protocol.reference()) labelOf(R.string.ui_i_checked_adb_recovery_and_the_selected) else labelOf(R.string.ui_experimental_mode_recovery_and_scope_che),style=MaterialTheme.typography.bodyMedium)
                             }
-                            if (locked) Button(onClick={details=true;tab=3}) { Text("Zur Fehlerdiagnose") }
+                            if (locked) Button(onClick={details=true;tab=3}) { Text(labelOf(R.string.ui_open_diagnostics)) }
                             Panel {
-                                Toggle("Haptisches Feedback",config.get(21)==1f,true) {on ->
+                                Toggle(labelOf(R.string.ui_haptic_feedback),config.get(21)==1f,true) {on ->
                                     update(Tune(config.copy().also {it[21]=if(on)1f else 0f}))
                                 }
-                                Text("Kurzer Impuls beim Öffnen und Schließen der Island.",color=mist,style=MaterialTheme.typography.bodySmall)
+                                Text(labelOf(R.string.ui_a_short_pulse_when_you_open_or_close_the),color=mist,style=MaterialTheme.typography.bodySmall)
                             }
                         }
                         1,2 -> {
-                            Text(if(active && c.morphing()) "Live · ab der nächsten Geste" else "Wird lokal für den nächsten Morph gespeichert",
+                            Text(if(active && c.morphing()) labelOf(R.string.ui_live_from_the_next_gesture) else labelOf(R.string.ui_saved_locally_for_the_next_morph),
                                 style=MaterialTheme.typography.bodySmall)
                             if(tab==1) {
                                 Column {
-                                    val profiles=listOf("Smooth","Bouncy","Extra Bouncy","Liquid Jelly","Liquid Stream (Referenz)")
+                                    val profiles=listOf("Smooth","Bouncy","Extra Bouncy","Liquid Jelly",labelOf(R.string.ui_liquid_stream_reference))
                                     for (row in listOf(listOf(4),listOf(3,0),listOf(1,2))) {
                                         Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(8.dp)) {
                                             row.forEach { i ->
@@ -222,7 +256,7 @@ class Dashboard : ComponentActivity() {
                                 }
                             } else {
                                 Panel {
-                                    Text("Oberfläche",style=MaterialTheme.typography.titleMedium)
+                                    Text(labelOf(R.string.ui_surface),style=MaterialTheme.typography.titleMedium)
                                     listOf("Pure AMOLED Liquid","Liquid Glass").forEachIndexed { index,name ->
                                         Row(Modifier.fillMaxWidth().clickable {
                                             update(Tune(config.copy().also { it[16]=index.toFloat() }))
@@ -237,16 +271,16 @@ class Dashboard : ComponentActivity() {
                             Panel {
                                 val appearance=if(config.get(16)==1f) listOf(14,15) else listOf(15)
                                 for(i in (if(tab==1) listOf(0,12,13,18,19,11,1,2,3,4) else appearance+listOf(20,7,5,6,8,9,10))) {
-                                    val names=listOf("Tempo","Federsteifigkeit","Dämpfung","Überschwingen","Dehnung","Breite","Höhe","Y-Offset zur Kamera","Eckenradius","Cover-Akzent","Musikbalken","Wisch-Schwung-Einfluss","Liquid-Verformung","Strom-Länge / Tropfen-Sog","Glanzrand","Cover-Glow","Oberfläche","Strom","Einfließ-Nachschwingen","Expand-Bounciness","X-Offset zur Kamera")
+                                    val names=listOf(labelOf(R.string.ui_speed),labelOf(R.string.ui_spring_stiffness),labelOf(R.string.ui_damping),labelOf(R.string.ui_overshoot),labelOf(R.string.ui_stretch),labelOf(R.string.ui_width),labelOf(R.string.ui_height),labelOf(R.string.ui_camera_y_offset),labelOf(R.string.ui_corner_radius),labelOf(R.string.ui_cover_accent),labelOf(R.string.ui_music_bars),labelOf(R.string.ui_gesture_velocity_influence),labelOf(R.string.ui_liquid_deformation),labelOf(R.string.ui_stream_length_pull),labelOf(R.string.ui_rim_light),labelOf(R.string.ui_cover_glow),labelOf(R.string.ui_surface),labelOf(R.string.ui_stream),labelOf(R.string.ui_landing_bounce),labelOf(R.string.ui_expansion_bounce),labelOf(R.string.ui_camera_x_offset))
                                     val v=config.get(i)
                                     val display=when(i) {
                                         1 -> v.roundToInt().toString()
-                                        7,20 -> String.format(Locale.GERMAN,"%.2f dp",v)
+                                        7,20 -> String.format(uiLocale,"%.2f dp",v)
                                         in 5..8 -> v.roundToInt().toString()+" dp"
-                                        9 -> if(v<0) "Automatisch" else v.roundToInt().toString()+"°"
+                                        9 -> if(v<0) labelOf(R.string.ui_automatic) else v.roundToInt().toString()+"°"
                                         11,12,13,14,15,18,19 -> (v*100).roundToInt().toString()+" %"
-                                        10 -> if(v==0f) "Aus" else (v*100).roundToInt().toString()+" %"
-                                        else -> String.format(Locale.GERMAN,"%.2f",v)+if(i==0)"×" else ""
+                                        10 -> if(v==0f) labelOf(R.string.ui_off) else (v*100).roundToInt().toString()+" %"
+                                        else -> String.format(uiLocale,"%.2f",v)+if(i==0)"×" else ""
                                     }
                                     Row { Text(names[i],Modifier.weight(1f)); Text(display,color=colors.primary,fontWeight=FontWeight.Bold) }
                                     Slider(value=v,onValueChange={ x ->
@@ -254,22 +288,23 @@ class Dashboard : ComponentActivity() {
                                         val value=(x*factor).roundToInt()/factor
                                         update(Tune(config.copy().also {it[i]=value.coerceIn(Tune.MIN[i],Tune.MAX[i])}))
                                     },valueRange=Tune.MIN[i]..Tune.MAX[i])
-                                    if(i==11) Text("0 % startet nur mit der Feder. Auch bei 100 % bleibt der Schwung ans Tempo gekoppelt.",style=MaterialTheme.typography.bodySmall)
+                                    if(i==11) Text(labelOf(R.string.ui_at_0_only_the_spring_starts_the_motion_e),style=MaterialTheme.typography.bodySmall)
                                     if(i==7) TextButton(onClick={update(Tune(config.copy().also {it[6]=36f; it[7]=-3f; it[20]=0f}))}) {
-                                        Text("Kameraposition wiederherstellen")
+                                        Text(labelOf(R.string.ui_restore_camera_position))
                                     }
-                                    if(i==9) TextButton(onClick={update(Tune(config.copy().also {it[9]=-1f}))}) {Text("Farbe aus Cover")}
+                                    if(i==9) TextButton(onClick={update(Tune(config.copy().also {it[9]=-1f}))}) {Text(labelOf(R.string.ui_use_cover_color))}
                                 }
                             }
-                            if(tab==2) Text("Negative Werte verschieben die Island nach oben, positive nach unten. Der obere Rand bleibt mindestens 2 dp frei. Cover-Glow bei 0 % schaltet den farbigen Rand aus.",style=MaterialTheme.typography.bodySmall)
+                            if(tab==2) Text(labelOf(R.string.ui_negative_y_moves_up_and_positive_y_moves),style=MaterialTheme.typography.bodySmall)
                         }
                         4 -> Plugins()
                         else -> {
                             Panel {
-                                Text("NativeIsland  ·  0.9.0-beta",fontWeight=FontWeight.Bold)
-                                Text("Für Pixel Launcher und kompatible Launcher3-Versionen. Einstellungen bleiben lokal.",color=mist)
-                                Text("Erweitert",color=lilac)
-                                OutlinedButton(onClick={dialog=3}) { Text("Regler zurücksetzen") }
+                                Languages()
+                                Text("NativeIsland  ·  0.9.1-beta",fontWeight=FontWeight.Bold)
+                                Text(labelOf(R.string.ui_for_pixel_launcher_and_compatible_launch),color=mist)
+                                Text(labelOf(R.string.ui_advanced),color=lilac)
+                                OutlinedButton(onClick={dialog=3}) { Text(labelOf(R.string.ui_reset_controls)) }
                             }
                             Panel {
                                 TextButton(onClick={details=!details},modifier=Modifier.fillMaxWidth()) {
@@ -278,16 +313,16 @@ class Dashboard : ComponentActivity() {
                                 }
                                 if(details) {
                                     Text(reason)
-                                    Text(if (Protocol.reference()) "Referenzsystem · Pixel 7 Pro" else "Experimentelle Systemprüfung")
-                                    Text("Protokoll V15 · "+android.os.Build.ID)
-                                    Toggle("Zusätzlich in Logcat",if(live)c.mirroring() else mirror,idle) {mirror=it}
-                                    if (locked) Button(enabled=c.connected(),onClick={dialog=2}) {Text("Fehlersperre zurücksetzen")}
+                                    Text(if (Protocol.reference()) labelOf(R.string.ui_reference_device_pixel_7_pro) else labelOf(R.string.ui_experimental_system_check))
+                                    Text(labelOf(R.string.ui_protocol_v15)+android.os.Build.ID)
+                                    Toggle(labelOf(R.string.ui_mirror_to_logcat),if(live)c.mirroring() else mirror,idle) {mirror=it}
+                                    if (locked) Button(enabled=c.connected(),onClick={dialog=2}) {Text(labelOf(R.string.ui_reset_safety_lock))}
 
-                                    Text("Sitzungsprotokoll · "+c.hits+" Treffer",fontWeight=FontWeight.Bold)
+                                    Text(labelOf(R.string.ui_session_log)+c.hits+labelOf(R.string.ui_hits),fontWeight=FontWeight.Bold)
                                     SelectionContainer {
-                                        Text(remember(rev){c.history().ifEmpty{"Keine Einträge"}},fontFamily=FontFamily.Monospace,fontSize=12.sp,lineHeight=18.sp)
+                                        Text(remember(rev,localeTag){c.history().ifEmpty{labelOf(R.string.ui_no_entries)}},fontFamily=FontFamily.Monospace,fontSize=12.sp,lineHeight=18.sp)
                                     }
-                                    TextButton(enabled=!live,onClick={c.clearLog()}) {Text("Protokoll leeren")}
+                                    TextButton(enabled=!live,onClick={c.clearLog()}) {Text(labelOf(R.string.ui_clear_log))}
                                 }
                             }
                         }
@@ -295,11 +330,11 @@ class Dashboard : ComponentActivity() {
                 }
             }
         }
-        if(dialog!=0) AlertDialog(onDismissRequest={dialog=0},title={Text(listOf("","Spotify verbinden","Fehler geklärt?","Alle Regler zurücksetzen?")[dialog])},
+        if(dialog!=0) AlertDialog(onDismissRequest={dialog=0},title={Text(listOf("",labelOf(R.string.ui_connect_spotify),labelOf(R.string.ui_issue_resolved),labelOf(R.string.ui_reset_all_controls))[dialog])},
             text={Text(when(dialog){
-                1->"Android gewährt umfassenden Benachrichtigungszugriff. NativeIsland nutzt Mediensitzungen und optional aktivierte Benachrichtigungsereignisse. Öffentliche Nachrichtenvorschauen werden zeitweise in SystemUI angezeigt. Die Freigabe bleibt bis zum Widerruf bestehen."
-                2->"Nur nach Klärung der Ursache. Der Master bleibt aus."
-                else->"Bouncy mit 0,60× und die ursprüngliche Island-Form wiederherstellen."
+                1->labelOf(R.string.ui_android_grants_broad_notification_access)
+                2->labelOf(R.string.ui_only_proceed_after_resolving_the_issue_t)
+                else->labelOf(R.string.ui_restore_bouncy_at_0_60_and_the_original)
             })},confirmButton={TextButton(onClick={
                 when(dialog) {
                     1->runCatching { startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)) }
@@ -307,8 +342,8 @@ class Dashboard : ComponentActivity() {
                     3->update(Tune.FRESH)
                 }
                 dialog=0
-            }){Text(if(dialog==1)"Einstellungen" else "Zurücksetzen")}},
-            dismissButton={TextButton(onClick={dialog=0}){Text("Abbrechen")}})
+            }){Text(if(dialog==1)labelOf(R.string.ui_settings) else labelOf(R.string.ui_reset))}},
+            dismissButton={TextButton(onClick={dialog=0}){Text(labelOf(R.string.ui_cancel))}})
     }
     @Composable private fun Panel(content:@Composable ColumnScope.()->Unit) {
         Box(Modifier.fillMaxWidth().pane()) {
@@ -321,9 +356,39 @@ class Dashboard : ComponentActivity() {
             Switch(value,onCheckedChange=on,enabled=enabled)
         }
     }
+    private fun pluginLabel(kind:Plugin)=labelOf(when(kind) {
+        Plugin.CALL -> R.string.call_label
+        Plugin.LOW -> R.string.low_label
+        Plugin.CHARGE -> R.string.charge_label
+        Plugin.AUDIO -> R.string.audio_label
+        Plugin.RINGER -> R.string.ringer_label
+        Plugin.SMART -> R.string.smart_label
+        Plugin.TORCH -> R.string.torch_label
+        Plugin.TIMER -> R.string.timer_label
+        Plugin.RECORD -> R.string.record_label
+        Plugin.DOWNLOAD -> R.string.download_label
+        Plugin.STACK -> R.string.stack_label
+        Plugin.ALARM -> R.string.alarm_label
+        Plugin.LOCK -> R.string.lock_label
+    })
+    private fun pluginSetting(kind:Plugin)=labelOf(when(kind) {
+        Plugin.CALL -> R.string.call_setting
+        Plugin.LOW -> R.string.low_setting
+        Plugin.CHARGE -> R.string.charge_setting
+        Plugin.AUDIO -> R.string.audio_setting
+        Plugin.RINGER -> R.string.ringer_setting
+        Plugin.SMART -> R.string.smart_setting
+        Plugin.TORCH -> R.string.torch_setting
+        Plugin.TIMER -> R.string.timer_setting
+        Plugin.RECORD -> R.string.record_setting
+        Plugin.DOWNLOAD -> R.string.download_setting
+        Plugin.STACK -> R.string.stack_setting
+        Plugin.ALARM -> R.string.alarm_setting
+        Plugin.LOCK -> R.string.lock_setting
+    })
     @Composable private fun Plugins() {
         val prefs=remember { getSharedPreferences("plugins",0) }
-        Text("Nur bei aktivem Master und SystemUI-Island. Alle Ereignisse sind einzeln zuschaltbar.")
+        Text(labelOf(R.string.ui_requires_the_master_switch_and_system_ui))
         Plugin.values().forEach { kind ->
             var enabled by remember(kind) { mutableStateOf(kind.enabled(prefs)) }
             var value by remember(kind) { mutableIntStateOf(kind.option(prefs)) }
@@ -332,35 +397,35 @@ class Dashboard : ComponentActivity() {
                 prefs.edit().putInt(kind.name+".value",n).apply()
             }
             Panel {
-                Toggle(kind.label,enabled,true) {
+                Toggle(pluginLabel(kind),enabled,true) {
                     enabled=it
                     prefs.edit().putBoolean(kind.name,it).apply()
                 }
                 val hint=when(kind) {
-                    Plugin.SMART -> "Öffentliche Nachrichten mit verfügbaren Aktionen wie Antworten, Gelesen und Archivieren. Senden nur nach Bestätigung. Private Inhalte bleiben verborgen."
-                    Plugin.LOCK -> "Nur anonymes Symbol bei aktiver Musik oder einem Ereignis. Keine Bedienung auf dem Sperrbildschirm."
-                    Plugin.TORCH -> "Zum Schalten und Dimmen ist Kamerazugriff erforderlich. Helligkeit nur bei mehreren unterstützten Stufen. Die Kamera bleibt geschlossen."
-                    Plugin.STACK -> "Tippe auf einen Kreis, um die zugehörige Karte direkt zu öffnen."
-                    Plugin.DOWNLOAD -> "Verwendet Fortschrittsmeldungen. Auch Uploads und Installationen können diese Art von Meldung nutzen."
-                    Plugin.AUDIO -> "Die Gerätebatterie ist optional. Sie erscheint bei einer passenden Android-Akkumeldung."
-                    Plugin.RINGER -> "Für Wechsel in oder aus Stumm kann Android Zugriff auf „Nicht stören“ verlangen."
-                    Plugin.CALL,Plugin.TIMER,Plugin.RECORD -> "Erkennung über laufende Benachrichtigungen. Bitte den Zugriff einschließlich laufender Meldungen erlauben."
+                    Plugin.SMART -> labelOf(R.string.ui_public_messages_with_actions_such_as_rep)
+                    Plugin.LOCK -> labelOf(R.string.ui_only_an_anonymous_icon_during_playback_o)
+                    Plugin.TORCH -> labelOf(R.string.ui_camera_access_is_required_for_switching)
+                    Plugin.STACK -> labelOf(R.string.ui_tap_a_circle_to_open_its_card)
+                    Plugin.DOWNLOAD -> labelOf(R.string.ui_uses_progress_notifications_uploads_and)
+                    Plugin.AUDIO -> labelOf(R.string.ui_device_battery_appears_if_android_suppli)
+                    Plugin.RINGER -> labelOf(R.string.ui_android_may_require_do_not_disturb_acces)
+                    Plugin.CALL,Plugin.TIMER,Plugin.RECORD -> labelOf(R.string.ui_detected_from_ongoing_notifications_allo)
                     else -> ""
                 }
                 if (hint.isNotEmpty()) Text(hint,style=MaterialTheme.typography.bodySmall)
                 if (enabled) {
-                    if (kind.max==1) Toggle(kind.setting,value==1,true){ save(if(it) 1 else 0) }
+                    if (kind.max==1) Toggle(pluginSetting(kind),value==1,true){ save(if(it) 1 else 0) }
                     else {
-                        Text(kind.setting+"  ·  "+value)
+                        Text(pluginSetting(kind)+"  ·  "+value)
                         Slider(value=value.toFloat(),onValueChange={value=it.roundToInt()},
                             onValueChangeFinished={save(value)},valueRange=kind.min.toFloat()..kind.max.toFloat())
                     }
                     if(kind==Plugin.AUDIO && checkSelfPermission(android.Manifest.permission.BLUETOOTH_CONNECT)!=android.content.pm.PackageManager.PERMISSION_GRANTED)
-                        TextButton(onClick={eventPermission.launch(android.Manifest.permission.BLUETOOTH_CONNECT)}) { Text("Geräteakku erlauben") }
+                        TextButton(onClick={eventPermission.launch(android.Manifest.permission.BLUETOOTH_CONNECT)}) { Text(labelOf(R.string.ui_allow_device_battery_access)) }
                     if(kind==Plugin.RINGER && !getSystemService(NotificationManager::class.java).isNotificationPolicyAccessGranted)
-                        TextButton(onClick={runCatching { startActivity(Intent(Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS)) }}) { Text("Zugriff für Stumm prüfen") }
+                        TextButton(onClick={runCatching { startActivity(Intent(Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS)) }}) { Text(labelOf(R.string.ui_check_silent_mode_access)) }
                     if(kind==Plugin.TORCH && value==1 && checkSelfPermission(android.Manifest.permission.CAMERA)!=android.content.pm.PackageManager.PERMISSION_GRANTED)
-                        TextButton(onClick={eventPermission.launch(android.Manifest.permission.CAMERA)}) { Text("Kamerazugriff erlauben") }
+                        TextButton(onClick={eventPermission.launch(android.Manifest.permission.CAMERA)}) { Text(labelOf(R.string.ui_allow_camera_access)) }
                 }
             }
         }
@@ -384,9 +449,9 @@ class Dashboard : ComponentActivity() {
             progress.animateTo(1f,tween((540/t.get(0)).roundToInt(),easing=androidx.compose.animation.core.LinearEasing))
         }
         val presets=listOf("Smooth","Bouncy","Extra Bouncy","Liquid Jelly","Liquid Stream")
-        val profile=presets.indices.firstOrNull {t.isProfile(it)}?.let {presets[it]} ?: "Individuell"
+        val profile=presets.indices.firstOrNull {t.isProfile(it)}?.let {presets[it]} ?: labelOf(R.string.ui_custom)
         Box(Modifier.fillMaxWidth().clip(glass).border(1.dp,Color.White.copy(.16f),glass)
-            .clickable(onClickLabel="Vorschau abspielen"){play++}) {
+            .clickable(onClickLabel=labelOf(R.string.ui_play_preview)){play++}) {
         Canvas(Modifier.matchParentSize()){landscape()}
         Canvas(Modifier.fillMaxWidth().height(196.dp).padding(horizontal=10.dp,vertical=18.dp)) {
             val canvas=drawContext.canvas.nativeCanvas
@@ -429,7 +494,7 @@ class Dashboard : ComponentActivity() {
             .background(Brush.verticalGradient(listOf(Color.Transparent,ink.copy(.88f))))
             .padding(18.dp,14.dp),verticalAlignment=Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
-                Text("Live-Vorschau",fontWeight=FontWeight.SemiBold,fontSize=18.sp)
+                Text(labelOf(R.string.ui_live_preview),fontWeight=FontWeight.SemiBold,fontSize=18.sp)
                 Text(profile+"  ·  "+if(t.get(16)==1f)"Liquid Glass" else "AMOLED",color=Color(0xffDAD8F4),fontSize=13.sp)
             }
             Box(Modifier.size(42.dp).background(Color.White.copy(.13f),glass).border(1.dp,Color.White.copy(.25f),glass),

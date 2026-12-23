@@ -9,8 +9,8 @@ adb shell ps -A -o ETIME,NAME | tr -d '\r' | grep -F "$home"
 adb shell dumpsys package de.nativeisland.diag | grep -E '^ *version(Code|Name)=|lastUpdateTime='
 filters=$(adb shell dumpsys activity broadcasts "$home" | grep -F 'Action: "de.nativeisland.diag.' || true)
 if [[ "$filters" == *'.PROBE_V15"'* && "$filters" == *'.REQUEST_V15"'* ]]; then
-    echo 'Empfänger 0.9.0 registriert. Antwort in der App prüfen.'
+    echo 'Empfänger V15 registriert. Antwort in der App prüfen.'
 else
-    echo 'Empfänger 0.9.0 nicht nachgewiesen. Master aus lassen.'
+    echo 'Empfänger V15 nicht nachgewiesen. Master aus lassen.'
     exit 1
 fi

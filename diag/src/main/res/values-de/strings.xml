@@ -1,0 +1,138 @@
+<resources>
+    <string name="ui_inactive" formatted="false">"Inaktiv"</string>
+    <string name="ui_playing" formatted="false">"Spielt"</string>
+    <string name="ui_paused" formatted="false">"Pausiert"</string>
+    <string name="ui_unknown" formatted="false">"Unbekannt"</string>
+    <string name="ui_check_access" formatted="false">"Zugriff prüfen"</string>
+    <string name="ui_no_response" formatted="false">"Keine Antwort"</string>
+    <string name="ui_safety_lock" formatted="false">"Sicherheitssperre"</string>
+    <string name="ui_unsupported" formatted="false">"Nicht kompatibel"</string>
+    <string name="ui_connecting_island" formatted="false">"Island verbindet …"</string>
+    <string name="ui_active" formatted="false">"Aktiv"</string>
+    <string name="ui_connecting" formatted="false">"Verbinde …"</string>
+    <string name="ui_ready" formatted="false">"Bereit"</string>
+    <string name="ui_connected" formatted="false">"Verbunden"</string>
+    <string name="ui_setup_required" formatted="false">"Einrichtung nötig"</string>
+    <string name="ui_quick_setup" formatted="false">"Schnellstart"</string>
+    <string name="ui_animations" formatted="false">"Animationen"</string>
+    <string name="ui_design_position" formatted="false">"Design &amp; Position"</string>
+    <string name="ui_about_nativeisland" formatted="false">"Über NativeIsland"</string>
+    <string name="ui_live_events_modules" formatted="false">"Live-Events &amp; Module"</string>
+    <string name="ui_unsupported_launcher" formatted="false">"Launcher nicht unterstützt"</string>
+    <string name="ui_island_paused" formatted="false">"Island angehalten"</string>
+    <string name="ui_connection_active" formatted="false">"Verbindung aktiv"</string>
+    <string name="ui_launcher_connected" formatted="false">"Launcher verbunden"</string>
+    <string name="ui_connect_launcher" formatted="false">"Launcher verbinden"</string>
+    <string name="ui_choose_a_supported_system_launcher_as_yo" formatted="false">"Wähle einen unterstützten System-Launcher als Standard. Details findest du unter Info."</string>
+    <string name="ui_check_your_home_app_in_lsposed_restart_y" formatted="false">"Prüfe in LSPosed, ob NativeIsland für deine Start-App aktiv ist. Starte das Gerät nach einem Update neu."</string>
+    <string name="ui_check_the_recovery_steps_and_details_und" formatted="false">"Prüfe zuerst den Rückweg und die Details unter Info."</string>
+    <string name="ui_switch_off_the_island_to_change_your_set" formatted="false">"Zum Ändern der Einrichtung schalte die Island kurz aus."</string>
+    <string name="ui_choose_features_below_and_confirm_your_r" formatted="false">"Wähle die Funktionen unten und bestätige den Rückweg. Danach kannst du die Island oben einschalten."</string>
+    <string name="ui_select_your_launcher_in_lsposed_and_add" formatted="false">"Wähle in LSPosed deinen Launcher und für die Island auch System UI. Starte das Gerät danach neu."</string>
+    <string name="ui_checking" formatted="false">"Prüfung läuft …"</string>
+    <string name="ui_check_connection" formatted="false">"Verbindung prüfen"</string>
+    <string name="ui_access_required" formatted="false">"Zugriff fehlt"</string>
+    <string name="ui_off" formatted="false">"Aus"</string>
+    <string name="ui_set_up_access" formatted="false">"Zugriff einrichten"</string>
+    <string name="ui_spotify_status" formatted="false">"Spotify-Status"</string>
+    <string name="ui_spotify_morph" formatted="false">"Spotify-Morph"</string>
+    <string name="ui_system_ui_island" formatted="false">"SystemUI-Island"</string>
+    <string name="ui_include_system_ui_in_the_scope_it_receiv" formatted="false">"Benötigt zusätzlich System UI im Scope. Titel, Künstler und Cover werden an das SystemUI-Panel übertragen. Tippen erweitert die Island, langes Drücken öffnet Spotify. Nach links wischen für den nächsten Titel, nach rechts für den vorherigen."</string>
+    <string name="ui_the_launcher_receives_playback_status_an" formatted="false">"Beim Morph erhält der Launcher Status und kleines Cover. Ohne Morph läuft nur die Diagnose."</string>
+    <string name="ui_i_checked_adb_recovery_and_the_selected" formatted="false">"ADB-Rückweg und ausgewählten Scope geprüft"</string>
+    <string name="ui_experimental_mode_recovery_and_scope_che" formatted="false">"Experimenteller Modus · Rückweg und Scope geprüft"</string>
+    <string name="ui_open_diagnostics" formatted="false">"Zur Fehlerdiagnose"</string>
+    <string name="ui_haptic_feedback" formatted="false">"Haptisches Feedback"</string>
+    <string name="ui_a_short_pulse_when_you_open_or_close_the" formatted="false">"Kurzer Impuls beim Öffnen und Schließen der Island."</string>
+    <string name="ui_live_from_the_next_gesture" formatted="false">"Live · ab der nächsten Geste"</string>
+    <string name="ui_saved_locally_for_the_next_morph" formatted="false">"Wird lokal für den nächsten Morph gespeichert"</string>
+    <string name="ui_liquid_stream_reference" formatted="false">"Liquid Stream (Referenz)"</string>
+    <string name="ui_surface" formatted="false">"Oberfläche"</string>
+    <string name="ui_speed" formatted="false">"Tempo"</string>
+    <string name="ui_spring_stiffness" formatted="false">"Federsteifigkeit"</string>
+    <string name="ui_damping" formatted="false">"Dämpfung"</string>
+    <string name="ui_overshoot" formatted="false">"Überschwingen"</string>
+    <string name="ui_stretch" formatted="false">"Dehnung"</string>
+    <string name="ui_width" formatted="false">"Breite"</string>
+    <string name="ui_height" formatted="false">"Höhe"</string>
+    <string name="ui_camera_y_offset" formatted="false">"Y-Offset zur Kamera"</string>
+    <string name="ui_corner_radius" formatted="false">"Eckenradius"</string>
+    <string name="ui_cover_accent" formatted="false">"Cover-Akzent"</string>
+    <string name="ui_music_bars" formatted="false">"Musikbalken"</string>
+    <string name="ui_gesture_velocity_influence" formatted="false">"Wisch-Schwung-Einfluss"</string>
+    <string name="ui_liquid_deformation" formatted="false">"Liquid-Verformung"</string>
+    <string name="ui_stream_length_pull" formatted="false">"Strom-Länge / Tropfen-Sog"</string>
+    <string name="ui_rim_light" formatted="false">"Glanzrand"</string>
+    <string name="ui_cover_glow" formatted="false">"Cover-Glow"</string>
+    <string name="ui_stream" formatted="false">"Strom"</string>
+    <string name="ui_landing_bounce" formatted="false">"Einfließ-Nachschwingen"</string>
+    <string name="ui_expansion_bounce" formatted="false">"Expand-Bounciness"</string>
+    <string name="ui_camera_x_offset" formatted="false">"X-Offset zur Kamera"</string>
+    <string name="ui_automatic" formatted="false">"Automatisch"</string>
+    <string name="ui_at_0_only_the_spring_starts_the_motion_e" formatted="false">"0 % startet nur mit der Feder. Auch bei 100 % bleibt der Schwung ans Tempo gekoppelt."</string>
+    <string name="ui_restore_camera_position" formatted="false">"Kameraposition wiederherstellen"</string>
+    <string name="ui_use_cover_color" formatted="false">"Farbe aus Cover"</string>
+    <string name="ui_negative_y_moves_up_and_positive_y_moves" formatted="false">"Negative Werte verschieben die Island nach oben, positive nach unten. Der obere Rand bleibt mindestens 2 dp frei. Cover-Glow bei 0 % schaltet den farbigen Rand aus."</string>
+    <string name="ui_for_pixel_launcher_and_compatible_launch" formatted="false">"Für Pixel Launcher und kompatible Launcher3-Versionen. Einstellungen bleiben lokal."</string>
+    <string name="ui_advanced" formatted="false">"Erweitert"</string>
+    <string name="ui_reset_controls" formatted="false">"Regler zurücksetzen"</string>
+    <string name="ui_reference_device_pixel_7_pro" formatted="false">"Referenzsystem · Pixel 7 Pro"</string>
+    <string name="ui_experimental_system_check" formatted="false">"Experimentelle Systemprüfung"</string>
+    <string name="ui_protocol_v15" formatted="false">"Protokoll V15 · "</string>
+    <string name="ui_mirror_to_logcat" formatted="false">"Zusätzlich in Logcat"</string>
+    <string name="ui_reset_safety_lock" formatted="false">"Fehlersperre zurücksetzen"</string>
+    <string name="ui_session_log" formatted="false">"Sitzungsprotokoll · "</string>
+    <string name="ui_hits" formatted="false">" Treffer"</string>
+    <string name="ui_no_entries" formatted="false">"Keine Einträge"</string>
+    <string name="ui_clear_log" formatted="false">"Protokoll leeren"</string>
+    <string name="ui_connect_spotify" formatted="false">"Spotify verbinden"</string>
+    <string name="ui_issue_resolved" formatted="false">"Fehler geklärt?"</string>
+    <string name="ui_reset_all_controls" formatted="false">"Alle Regler zurücksetzen?"</string>
+    <string name="ui_android_grants_broad_notification_access" formatted="false">"Android gewährt umfassenden Benachrichtigungszugriff. NativeIsland nutzt Mediensitzungen und optional aktivierte Benachrichtigungsereignisse. Öffentliche Nachrichtenvorschauen werden zeitweise in SystemUI angezeigt. Die Freigabe bleibt bis zum Widerruf bestehen."</string>
+    <string name="ui_only_proceed_after_resolving_the_issue_t" formatted="false">"Nur nach Klärung der Ursache. Der Master bleibt aus."</string>
+    <string name="ui_restore_bouncy_at_0_60_and_the_original" formatted="false">"Bouncy mit 0,60× und die ursprüngliche Island-Form wiederherstellen."</string>
+    <string name="ui_settings" formatted="false">"Einstellungen"</string>
+    <string name="ui_reset" formatted="false">"Zurücksetzen"</string>
+    <string name="ui_cancel" formatted="false">"Abbrechen"</string>
+    <string name="ui_requires_the_master_switch_and_system_ui" formatted="false">"Nur bei aktivem Master und SystemUI-Island. Alle Ereignisse sind einzeln zuschaltbar."</string>
+    <string name="ui_public_messages_with_actions_such_as_rep" formatted="false">"Öffentliche Nachrichten mit verfügbaren Aktionen wie Antworten, Gelesen und Archivieren. Senden nur nach Bestätigung. Private Inhalte bleiben verborgen."</string>
+    <string name="ui_only_an_anonymous_icon_during_playback_o" formatted="false">"Nur anonymes Symbol bei aktiver Musik oder einem Ereignis. Keine Bedienung auf dem Sperrbildschirm."</string>
+    <string name="ui_camera_access_is_required_for_switching" formatted="false">"Zum Schalten und Dimmen ist Kamerazugriff erforderlich. Helligkeit nur bei mehreren unterstützten Stufen. Die Kamera bleibt geschlossen."</string>
+    <string name="ui_tap_a_circle_to_open_its_card" formatted="false">"Tippe auf einen Kreis, um die zugehörige Karte direkt zu öffnen."</string>
+    <string name="ui_uses_progress_notifications_uploads_and" formatted="false">"Verwendet Fortschrittsmeldungen. Auch Uploads und Installationen können diese Art von Meldung nutzen."</string>
+    <string name="ui_device_battery_appears_if_android_suppli" formatted="false">"Die Gerätebatterie ist optional. Sie erscheint bei einer passenden Android-Akkumeldung."</string>
+    <string name="ui_android_may_require_do_not_disturb_acces" formatted="false">"Für Wechsel in oder aus Stumm kann Android Zugriff auf „Nicht stören“ verlangen."</string>
+    <string name="ui_detected_from_ongoing_notifications_allo" formatted="false">"Erkennung über laufende Benachrichtigungen. Bitte den Zugriff einschließlich laufender Meldungen erlauben."</string>
+    <string name="ui_allow_device_battery_access" formatted="false">"Geräteakku erlauben"</string>
+    <string name="ui_check_silent_mode_access" formatted="false">"Zugriff für Stumm prüfen"</string>
+    <string name="ui_allow_camera_access" formatted="false">"Kamerazugriff erlauben"</string>
+    <string name="ui_custom" formatted="false">"Individuell"</string>
+    <string name="ui_play_preview" formatted="false">"Vorschau abspielen"</string>
+    <string name="ui_live_preview" formatted="false">"Live-Vorschau"</string>
+    <string name="call_label" formatted="false">"Anruf"</string>
+    <string name="call_setting" formatted="false">"Gesprächsdauer"</string>
+    <string name="low_label" formatted="false">"Akku niedrig"</string>
+    <string name="low_setting" formatted="false">"Schwelle in %"</string>
+    <string name="charge_label" formatted="false">"Laden"</string>
+    <string name="charge_setting" formatted="false">"Anzeige in Sekunden"</string>
+    <string name="audio_label" formatted="false">"Bluetooth-Audio"</string>
+    <string name="audio_setting" formatted="false">"Anzeige in Sekunden"</string>
+    <string name="ringer_label" formatted="false">"Klingelmodus"</string>
+    <string name="ringer_setting" formatted="false">"Anzeige in Sekunden"</string>
+    <string name="smart_label" formatted="false">"Benachrichtigungen"</string>
+    <string name="smart_setting" formatted="false">"Vorschau in Sekunden"</string>
+    <string name="torch_label" formatted="false">"Taschenlampe"</string>
+    <string name="torch_setting" formatted="false">"Lichtsteuerung erlauben"</string>
+    <string name="timer_label" formatted="false">"Timer"</string>
+    <string name="timer_setting" formatted="false">"Sekunden anzeigen"</string>
+    <string name="record_label" formatted="false">"Bildschirmaufnahme"</string>
+    <string name="record_setting" formatted="false">"Aufnahmedauer"</string>
+    <string name="download_label" formatted="false">"Downloads"</string>
+    <string name="download_setting" formatted="false">"Prozent anzeigen"</string>
+    <string name="stack_label" formatted="false">"Aktivitätsblasen"</string>
+    <string name="stack_setting" formatted="false">"Sichtbare Blasen"</string>
+    <string name="alarm_label" formatted="false">"Wecker"</string>
+    <string name="alarm_setting" formatted="false">"Vorlauf in Minuten"</string>
+    <string name="lock_label" formatted="false">"Sperrbildschirm"</string>
+    <string name="lock_setting" formatted="false">"Federdauer in ms"</string>
+</resources>

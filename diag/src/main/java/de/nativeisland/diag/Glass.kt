@@ -54,8 +54,8 @@ internal fun Modifier.pane(featured:Boolean=false)=clip(glass).background(
     }
 }
 
-@Composable internal fun Dock(tab:Int,select:(Int)->Unit) {
-    val items=listOf("Start","Bewegung","Design","Info","Events")
+@Composable internal fun Dock(tab:Int,english:Boolean,select:(Int)->Unit) {
+    val items=if(english) listOf("Home","Motion","Design","About","Events") else listOf("Start","Bewegung","Design","Info","Events")
     Row(Modifier.fillMaxWidth().background(ink).navigationBarsPadding().padding(8.dp,6.dp)) {
         for(i in listOf(0,2,1,4,3)) {
             val active=i==tab
@@ -70,7 +70,7 @@ internal fun Modifier.pane(featured:Boolean=false)=clip(glass).background(
     }
 }
 
-@Composable internal fun Master(live:Boolean,ready:Boolean,label:String,action:(Boolean)->Unit) {
+@Composable internal fun Master(english:Boolean,live:Boolean,ready:Boolean,label:String,action:(Boolean)->Unit) {
     Row(Modifier.fillMaxWidth().statusBarsPadding().padding(16.dp,10.dp).pane(true).padding(18.dp,15.dp),
         verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(12.dp)) {
         Box(Modifier.size(44.dp).background(Brush.linearGradient(listOf(lilac,mint)),glass),
@@ -84,7 +84,7 @@ internal fun Modifier.pane(featured:Boolean=false)=clip(glass).background(
                 Text(label,color=color,style=MaterialTheme.typography.labelMedium)
             }
         }
-        Switch(live,modifier=Modifier.semantics { contentDescription="NativeIsland einschalten" },onCheckedChange=action,enabled=live || ready,
+        Switch(live,modifier=Modifier.semantics { contentDescription=if(english)"NativeIsland switch" else "NativeIsland einschalten" },onCheckedChange=action,enabled=live || ready,
             colors=SwitchDefaults.colors(checkedTrackColor=mint,disabledUncheckedTrackColor=Color(0xff35394D),
                 disabledUncheckedThumbColor=mist,disabledUncheckedBorderColor=Color(0xff646681)))
     }

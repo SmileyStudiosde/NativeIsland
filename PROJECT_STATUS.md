@@ -1,3 +1,9 @@
+# 0.9.1-beta · Sprache und Teststand
+
+VersionCode 16, Protokoll V15. Der Nutzer bestätigt eigene Gerätetests aller bisherigen Builds bis einschließlich 0.9.0-beta auf dem Pixel 7 Pro. Pixel Motion Suite und Pixel Launcher Enhanced (PLE) wurden gemeinsam erfolgreich verwendet. Die neue Sprachversion hat einen eigenen Teststand.
+
+---
+
 # NativeIsland v0.9.0-beta · Lokaler Testkandidat
 
 Alle Builds bis einschließlich 0.9.0-beta wurden auf dem Pixel 7 Pro getestet, auch mit Pixel Motion Suite und Pixel Launcher Enhanced (PLE). VersionCode 15, Protokoll V15. Der Nutzer hat die ursprüngliche Idee zum Abschalten von Liquid Stream präzisiert. Der vollständige Strom bleibt wählbar. Neuinstallationen starten mit Bouncy, 0,60×, 36 dp Höhe, X 0 und Y −3 dp. Nach dem Update müssen beide Zielprozesse vollständig neu starten. Die Beta ist veröffentlicht.

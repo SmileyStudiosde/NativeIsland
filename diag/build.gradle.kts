@@ -13,8 +13,8 @@ android {
         applicationId = "de.nativeisland.diag"
         minSdk = 34
         targetSdk = 36
-        versionCode = 15
-        versionName = "0.9.0-beta"
+        versionCode = 16
+        versionName = "0.9.1-beta"
     }
     buildTypes {
         create("beta") {
@@ -25,6 +25,7 @@ android {
             matchingFallbacks += "release"
         }
     }
+    bundle { language { enableSplit = false } }
     buildFeatures { compose = true }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17

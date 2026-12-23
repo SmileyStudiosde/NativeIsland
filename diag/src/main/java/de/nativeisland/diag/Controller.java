@@ -225,7 +225,7 @@ public final class Controller extends Application {
                         && (phase==Phase.IDLE || phase==Phase.LOCKED)) {
                     probeId=0;
                     connected=true;
-                    record("LINK_OK · "+homePackage+" · Modul 0.9.0");
+                    record("LINK_OK · "+homePackage+" · Modul 0.9.1");
                     state(phase,phase==Phase.LOCKED ? "Verbunden. Vorherige Sperre noch aktiv." :
                         "Launcher verbunden. Diagnose aus.");
                 }

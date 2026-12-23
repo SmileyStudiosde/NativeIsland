@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NativeIsland · Dynamic Island für Android</title>
 <meta name="description" content="NativeIsland für Android. Spotify, Timer und Live-Events auf deinem Pixel. Open Source, mit Root und LSPosed.">
-<meta name="theme-color" content="#090a10">
+<meta name="theme-color" content="#111112">
 <link rel="icon" href="icon.svg">
-<link rel="stylesheet" href="style.css">
-<script defer src="app.js"></script>
+<link rel="stylesheet" href="style.css?v=2">
+<script defer src="app.js?v=2"></script>
 </head>
 <body id="top">
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -29,14 +29,14 @@
 <main>
 <section class="hero">
 <div class="intro">
-<a class="badge" href="https://github.com/SmileyStudiosde/NativeIsland/releases/tag/v0.9.1-beta"><i></i>v0.9.1-beta <span>·</span> Open Source ↗</a>
-<h1>Dynamic Island<br><em data-en="for Android.">für Android.</em></h1>
-<p data-en="Control Spotify, check your timer and see live events right by your camera. All without leaving your app.">Steuere Spotify, checke deinen Timer und sieh Live-Events direkt an der Kamera. Alles, ohne die App zu wechseln.</p>
-<div class="actions"><a class="cta" href="https://github.com/SmileyStudiosde/NativeIsland/releases/download/v0.9.1-beta/NativeIsland-0.9.1-beta.apk"><svg><use href="#down"/></svg><span data-en="Download APK">APK herunterladen</span></a><a class="more" href="#setup" data-en="Installation guide →">Zur Anleitung →</a></div>
+<h1>NativeIsland</h1>
+<p class="subtitle" data-en="Dynamic Island for Android">Dynamic Island für Android</p>
+<p data-en="Swipe home from Spotify and the player slips into the camera cutout. Tap to change tracks or hold to open Spotify again.">Wisch aus Spotify nach oben und der Player wandert zur Frontkamera. Ein Tipp öffnet die Steuerung. Gedrückt halten bringt dich zurück zu Spotify.</p>
+<div class="actions"><a class="cta" href="https://github.com/SmileyStudiosde/NativeIsland/releases/download/v0.9.1-beta/NativeIsland-0.9.1-beta.apk"><svg><use href="#down"/></svg><span data-en="Download APK">APK herunterladen</span></a><a class="release" href="https://github.com/SmileyStudiosde/NativeIsland/releases/tag/v0.9.1-beta">v0.9.1-beta ↗</a></div>
 <small><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span data-en="Root & LSPosed required">Root &amp; LSPosed erforderlich</span> · Android 14–17</small>
 </div>
 <div class="stage" id="demo">
-<div class="phone">
+<div class="poster"><div class="phone">
 <div class="screen">
 <div class="bar">10:08 <b></b><svg viewBox="0 0 60 18" fill="white"><path d="M1 5Q10 -2 19 5L10 16Z M21 15L34 2V15Z M42 4h15v10H42z M58 7h2v4h-2Z"/></svg></div>
 <div class="island">
@@ -47,29 +47,28 @@
 </div>
 </div>
 <button class="handle" aria-label="Island öffnen oder schließen / Toggle island"><svg><use href="#expand"/></svg></button>
-</div></div>
+</div></div></div>
 <div class="picker">
 <button aria-pressed="true"><svg><use href="#sound"/></svg><span data-en="Music">Musik</span></button>
 <button aria-pressed="false"><svg><use href="#clock"/></svg>Timer</button>
 <button aria-pressed="false"><svg><use href="#power"/></svg><span data-en="Battery">Akku</span></button>
 </div>
-<small data-en="Interactive preview · Tap the island">Interaktive Vorschau · Tippe auf die Island</small>
+
 </div>
 </section>
 <section class="block" id="devices">
-<div><div class="eyebrow" data-en="Compatibility">Kompatibilität</div>
-<h2 data-en="Ready for your Pixel?">Passt dein Pixel?</h2>
-<p data-en="Tested on Pixel 7 Pro through v0.9.0-beta with Pixel Motion Suite and Pixel Launcher Enhanced (PLE). Other models and ROMs are experimental.">Bis v0.9.0-beta auf dem Pixel 7 Pro mit Pixel Motion Suite und Pixel Launcher Enhanced (PLE) getestet. Weitere Geräte und ROMs sind experimentell.</p>
+<div><h2 data-en="Compatibility">Kompatibilität</h2>
+<p data-en="We tested builds through v0.9.0-beta on a Pixel 7 Pro with Pixel Motion Suite and Pixel Launcher Enhanced (PLE) enabled.">Wir haben die Versionen bis einschließlich 0.9.0-beta auf einem Pixel 7 Pro getestet. Pixel Motion Suite und Pixel Launcher Enhanced (PLE) waren dabei aktiv.</p>
 </div>
 <div class="card"><label for="model" data-en="Choose your device">Gerät auswählen</label><select id="model"></select><div id="result" aria-live="polite"></div></div>
 </section>
 <section class="block" id="setup">
-<div><div class="eyebrow">Setup</div><h2 data-en="Get started">So geht’s los</h2>
+<div><h2>Installation</h2>
 <p data-en="You need root, LSPosed with legacy support and a compatible launcher. Check your recovery options before enabling the module.">Du brauchst Root, LSPosed mit Legacy-Unterstützung und einen kompatiblen Launcher. Prüfe vor dem Aktivieren, wie du das Modul im Notfall deaktivierst.</p>
 <a class="more" href="https://github.com/SmileyStudiosde/NativeIsland/blob/main/RECOVERY.md" data-en="Recovery guide ↗">Wiederherstellung ↗</a></div>
 <ol>
 <li><strong data-en="Install the beta">Beta installieren</strong><p data-en="Turn off the master switch before updating. Install the APK and choose English or Deutsch.">Schalte vor einem Update den Master aus. Installiere die APK und wähle Deutsch oder Englisch.</p><a class="more" href="https://github.com/SmileyStudiosde/NativeIsland/releases/tag/v0.9.1-beta" data-en="Release & checksums ↗">Release &amp; Prüfsummen ↗</a></li>
-<li><strong data-en="Choose your scope">Scope wählen</strong><p data-en="In LSPosed, select only your default launcher and System UI for the persistent island. Leave Android Framework unchecked. Reboot fully.">Wähle in LSPosed nur deinen Standard-Launcher und für die dauerhafte Island zusätzlich System UI. Lass Android Framework abgewählt. Starte das Gerät neu.</p></li>
+<li><strong data-en="Choose your scope">Scope wählen</strong><p data-en="In LSPosed, select only your default launcher and System UI for the persistent island. Leave Android Framework unchecked. Reboot fully.">Wähle in LSPosed deinen Standard-Launcher. Soll die Island über anderen Apps sichtbar bleiben, wähle auch System UI. Lass Android Framework abgewählt. Starte das Gerät neu.</p></li>
 <li><strong data-en="Connect NativeIsland">NativeIsland verbinden</strong><p data-en="Check the connection, grant notification access and enable the features you want. Confirm your recovery plan and switch on the master.">Prüfe die Verbindung, erlaube den Benachrichtigungszugriff und wähle deine Funktionen. Bestätige den Rückweg und schalte den Master ein.</p></li>
 </ol>
 </section>

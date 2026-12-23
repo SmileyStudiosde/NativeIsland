@@ -4,7 +4,7 @@
 
 [Project website](https://smileystudiosde.github.io/NativeIsland/) · [Pre-releases](https://github.com/Smileystudiosde/NativeIsland/releases) · [Changelog](CHANGELOG.md) · [Recovery](RECOVERY.md)
 
-NativeIsland turns a swipe home from Spotify into a compact player around the front camera. The launcher moves the real app window. A small System UI panel keeps the controls available as you switch apps.
+NativeIsland is a **Dynamic Island for Android**. Control Spotify and see timers, calls and other live events at a glance.
 
 > **Beta warning** — NativeIsland runs inside your launcher and, if enabled, System UI. A ROM update can change their internal interfaces. Check your recovery options before enabling the module. The master switch starts off. The signed test build uses the same local development certificate as the 0.8.2 beta for in-place upgrades.
 
@@ -22,10 +22,14 @@ NativeIsland turns a swipe home from Spotify into a compact player around the fr
 
 | Environment | Current evidence |
 | --- | --- |
-| Pixel 7 Pro, Android 17 CP2A.260605.016, Pixel Launcher 907, LSPosed API 102 with legacy support | Reference setup. The owner confirmed 0.8.2 on this device. The new beta still needs a device run. |
+| Pixel 7 Pro, Android 17 CP2A.260605.016, Pixel Launcher 907, LSPosed API 102 with legacy support | Reference setup. The owner tested every build through v0.9.0-beta on this device. |
 | Pixel 6, 7, 8, 9 and 10 families, including Pro and a variants | Experimental. Automatic positioning uses actual display insets. Each launcher and System UI build must pass the runtime checks. |
 | AOSP ROMs with platform-signed Launcher3 and Quickstep | Experimental. A matching package name alone is insufficient. Required classes, methods, fields and signing identity must be present. |
 | Other home apps, secondary users, external displays, landscape and multi-window gestures | Outside this beta's supported morph path. |
+
+### Tested alongside other modules
+
+The Pixel 7 Pro owner confirmed that NativeIsland works with **Pixel Motion Suite** and **Pixel Launcher Enhanced (PLE)** enabled together. The tested PLE setup used performance optimization, double-tap for screenshots and pinch-in for the flashlight. PLE window and swipe-home animation overrides were off. Other module combinations and ROMs remain unverified.
 
 The APK requires Android 14 or newer. The module currently limits activation to Android 14–17 and the primary user. Only Spotify playback can trigger a real home morph. A centered status-bar estimate is used when Android supplies no top cutout. The app cannot infer a hidden camera's physical position precisely. Use **Design** to calibrate it.
 

@@ -1,8 +1,14 @@
+# Bestätigte Gerätetests bis v0.9.0-beta
+
+Der Nutzer hat alle bisherigen Builds einschließlich 0.9.0-beta auf dem Pixel 7 Pro getestet. **Pixel Motion Suite und Pixel Launcher Enhanced (PLE)** liefen gemeinsam mit NativeIsland. Aktiv waren in PLE die Performance-Optimierung, Doppeltipp für Screenshots und Zusammenziehen zweier Finger für die Taschenlampe. PLE änderte weder Fenster- noch Home-Wisch-Animationen. Diese Bestätigung gilt für dieses Setup.
+
+---
+
 # v0.9.0-beta · Geräte- und Scope-Auswahl
 
 | Umgebung | Status |
 | --- | --- |
-| Pixel 7 Pro, Android 17 CP2A.260605.016, Pixel Launcher 907, LSPosed API 102 mit Legacy-Einstieg | Referenz. Nutzerbestätigung bis 0.8.2. Die bekannte Launcher- und SystemUI-Kombination verlangt weiter die exakten SHA-256-Werte, Signierer und Versionen. |
+| Pixel 7 Pro, Android 17 CP2A.260605.016, Pixel Launcher 907, LSPosed API 102 mit Legacy-Einstieg | Referenz. Nutzerbestätigung bis 0.9.0-beta. Die bekannte Launcher- und SystemUI-Kombination verlangt weiter die exakten SHA-256-Werte, Signierer und Versionen. |
 | Pixel 6 bis 10 einschließlich Pro und a | Experimentell, keine Hardwarebestätigung. Gemeinsame Cutout-Mathematik für mehrere Auflösungen lokal geprüft. |
 | AOSP mit Launcher3 und passendem Quickstep | Experimentell. Plattformsignatur und Systeminstallation vorausgesetzt. Abweichende ROM-Schnittstellen können die Aktivierung verhindern. |
 

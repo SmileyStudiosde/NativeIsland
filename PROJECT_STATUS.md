@@ -1,6 +1,6 @@
 # NativeIsland v0.9.0-beta · Lokaler Testkandidat
 
-0.8.2 wurde auf dem Pixel 7 Pro als stabil bestätigt. VersionCode 15, Protokoll V15. Der Nutzer hat die ursprüngliche Idee zum Abschalten von Liquid Stream präzisiert. Der vollständige Strom bleibt wählbar. Neuinstallationen starten mit Bouncy, 0,60×, 36 dp Höhe, X 0 und Y −3 dp. Nach dem Update müssen beide Zielprozesse vollständig neu starten. Kein Upload und keine Installation durch den Assistenten. Vor Veröffentlichung sind ein Gerätetest und eine ausdrückliche Freigabe vorgesehen.
+Alle Builds bis einschließlich 0.9.0-beta wurden auf dem Pixel 7 Pro getestet, auch mit Pixel Motion Suite und Pixel Launcher Enhanced (PLE). VersionCode 15, Protokoll V15. Der Nutzer hat die ursprüngliche Idee zum Abschalten von Liquid Stream präzisiert. Der vollständige Strom bleibt wählbar. Neuinstallationen starten mit Bouncy, 0,60×, 36 dp Höhe, X 0 und Y −3 dp. Nach dem Update müssen beide Zielprozesse vollständig neu starten. Die Beta ist veröffentlicht.
 
 ## Änderungen
 
@@ -17,7 +17,7 @@ Beim ersten UI-Build war die Vorschauzeile außerhalb ihres Box-Scopes. Nach Kor
 
 ## Gerätetest
 
-Master ausschalten, APK aktualisieren, in LSPosed für das Referenzgerät nur Pixel Launcher und System UI wählen, vollständig neu starten. Android-Benachrichtigungszugriff und Verbindung prüfen, gewünschte Funktionen und Rückweg bestätigen. Bouncy und Liquid Stream mit langsamer und schneller Geste vergleichen. Kameraachse, Übernahme über anderen Apps, langes Drücken, Haptik ein und aus sowie automatische Rückkehr prüfen. Weitere Hinweise im [Rückweg](RECOVERY.md). Auf dem neuen Build fehlen weiterhin die Prüfung am Gerät und eine FrameTimeline.
+Master ausschalten, APK aktualisieren, in LSPosed für das Referenzgerät nur Pixel Launcher und System UI wählen, vollständig neu starten. Android-Benachrichtigungszugriff und Verbindung prüfen, gewünschte Funktionen und Rückweg bestätigen. Bouncy und Liquid Stream mit langsamer und schneller Geste vergleichen. Kameraachse, Übernahme über anderen Apps, langes Drücken, Haptik ein und aus sowie automatische Rückkehr prüfen. Weitere Hinweise im [Rückweg](RECOVERY.md). Eine FrameTimeline steht weiterhin aus.
 
 ---
 
